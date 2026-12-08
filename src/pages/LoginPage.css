@@ -1,0 +1,23 @@
+.loginpage { display: flex; justify-content: center; padding-top: 20px; }
+.loginpage__card { width: 100%; max-width: 460px; }
+.loginpage__form { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
+.loginpage__chiprow { display: flex; gap: 8px; flex-wrap: wrap; }
+.loginpage__chip {
+  padding: 9px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--line);
+  background: var(--paper-raised); font-size: 13px; font-weight: 600; color: var(--ink-500); cursor: pointer;
+}
+.loginpage__chip--active { background: var(--teal-600); border-color: var(--teal-600); color: white; }
+.loginpage__error { background: var(--danger-bg); color: var(--danger); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; }
+
+.loginpage__roleGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.loginpage__roleBtn {
+  padding: 18px 14px; border-radius: var(--radius-md); border: 1.5px solid var(--line);
+  background: var(--paper-raised); font-size: 14px; font-weight: 700; color: var(--ink-700); cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.loginpage__roleBtn:hover { border-color: var(--teal-500); background: var(--teal-50); color: var(--teal-700); }
+.loginpage__backLink {
+  background: none; border: none; color: var(--teal-700); font-size: 12.5px; font-weight: 600;
+  cursor: pointer; padding: 0; margin-top: -4px; margin-bottom: 6px; text-align: left;
+}
+.loginpage__backLink:hover { text-decoration: underline; }

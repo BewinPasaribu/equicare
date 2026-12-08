@@ -1,0 +1,49 @@
+/* ===========================================================
+   Design tokens — "Pemakaian & Pembersihan Alat"
+   Palette: clinical teal + sunrise amber (lab-fresh, not templated)
+   =========================================================== */
+:root {
+  --ink-900: #0B2027;
+  --ink-700: #1B3A3F;
+  --ink-500: #3E5C5F;
+  --ink-300: #7C9A9C;
+
+  --teal-900: #063B3A;
+  --teal-700: #0E6E64;
+  --teal-600: #128A7C;
+  --teal-500: #17A493;
+  --teal-100: #DCF3EE;
+  --teal-50:  #F1FBF8;
+
+  --amber-600: #E08A2C;
+  --amber-500: #F2A93C;
+  --amber-100: #FDECCE;
+
+  --coral-600: #E15B4F;
+  --coral-100: #FBE1DE;
+
+  --sky-600: #2C7BE0;
+  --sky-100: #E1EDFC;
+
+  --paper: #FAF9F5;
+  --paper-raised: #FFFFFF;
+  --line: #E4E1D6;
+
+  --success: #1E9E6B;
+  --success-bg: #E4F7EE;
+  --danger: #D6483C;
+  --danger-bg: #FCE7E4;
+  --warn: #E08A2C;
+  --warn-bg: #FDECCE;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --shadow-soft: 0 1px 2px rgba(11,32,39,0.06), 0 8px 24px rgba(11,32,39,0.06);
+  --shadow-lift: 0 4px 10px rgba(11,32,39,0.08), 0 16px 40px rgba(11,32,39,0.10);
+}

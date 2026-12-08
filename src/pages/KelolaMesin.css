@@ -1,0 +1,17 @@
+.kelolamesin__addCard { display: flex; flex-direction: column; gap: 4px; }
+.kelolamesin__form { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
+.kelolamesin__sectionTitle { font-family: var(--font-display); font-size: 18px; color: var(--ink-900); margin: 0 0 14px; }
+
+.kelolamesin__chiprow { display: flex; gap: 8px; flex-wrap: wrap; }
+.kelolamesin__chip {
+  padding: 9px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--line);
+  background: var(--paper-raised); font-size: 13px; font-weight: 600; color: var(--ink-500); cursor: pointer;
+}
+.kelolamesin__chip--active { background: var(--teal-600); border-color: var(--teal-600); color: white; }
+
+.kelolamesin__error { background: var(--danger-bg); color: var(--danger); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; }
+
+.kelolamesin__list { display: flex; flex-direction: column; gap: 8px; }
+.kelolamesin__row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; flex-wrap: wrap; }
+.kelolamesin__row--inactive { opacity: 0.55; }
+.kelolamesin__rowName { font-weight: 700; color: var(--ink-900); font-size: 14.5px; flex: 1; }

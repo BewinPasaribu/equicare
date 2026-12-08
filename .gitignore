@@ -1,0 +1,33 @@
+# Dependensi & hasil build (dibuat ulang dengan npm install / npm run build)
+node_modules/
+dist/
+.firebase/
+
+# Log
+*.log
+firebase-debug*.log
+firestore-debug*.log
+
+# Rahasia - JANGAN PERNAH masuk repo
+.env
+.env.*
+RAHASIA*
+*Kredensial*
+*kredensial*
+*credential*
+serviceAccount*.json
+
+# File uji lokal
+test_export.mjs
+*_test*.mjs
+
+# File sistem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arsip
+*.zip
+
+# Contoh konfigurasi boleh masuk repo
+!.env.example

@@ -1,0 +1,36 @@
+{
+  "pharma": [
+    "Mixer No. 1 100 Liter",
+    "Mixer No. 2 300 Liter",
+    "Mixer No. 3 500 Liter",
+    "Mixer No. 4 1000 Liter",
+    "Mixer No. 5 1500 Liter",
+    "Filling No. 1",
+    "Filling No. 2",
+    "Filling No. 3",
+    "Filling No. 4",
+    "Tube Filling No. 1",
+    "Homogenizer No. 1",
+    "Oven Pengering No. 1"
+  ],
+  "kosmetik": [
+    "Mixer Kosmetik No. 1",
+    "Mixer Kosmetik No. 2",
+    "Mixer Kosmetik No. 3",
+    "Mixer Kosmetik No. 4",
+    "Roll Mill No. 1",
+    "Roll Mill No. 2",
+    "Filling Kosmetik No. 1",
+    "Filling Kosmetik No. 2",
+    "Filling Kosmetik No. 3",
+    "Labeling No. 1"
+  ],
+  "ipc": [
+    "Timbangan Analitik No. 1",
+    "Timbangan Analitik No. 2",
+    "pH Meter No. 1",
+    "Viskometer No. 1",
+    "Moisture Analyzer No. 1",
+    "Alat Sampling No. 1"
+  ]
+}

@@ -1,0 +1,68 @@
+.ssel { position: relative; display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.ssel__label { font-size: 12.5px; font-weight: 600; color: var(--ink-500); text-transform: uppercase; letter-spacing: .04em; }
+.ssel__req { color: var(--coral-600); }
+
+.ssel__control {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; text-align: left;
+  background: var(--paper-raised);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink-900);
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ssel__control:hover { border-color: var(--teal-500); }
+.ssel__control:disabled { background: #F2F1EB; cursor: not-allowed; color: var(--ink-300); }
+.ssel__placeholder { color: var(--ink-300); }
+.ssel__chevron { font-size: 10px; color: var(--teal-600); margin-left: 8px; }
+
+/* Fixed-position overlay + centered modal — this is the key fix: the
+   picker no longer anchors below the control (which could push it past
+   the bottom of the viewport on mobile with no reliable way to scroll it
+   into view). It now always renders centered in the viewport, with its
+   own independent scroll, regardless of where the control sits on the
+   page or how far the page itself is scrolled. */
+.ssel__overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(11,32,39,0.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px;
+}
+.ssel__modal {
+  background: var(--paper-raised);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 440px;
+  max-height: 80vh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+}
+.ssel__modalHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 18px; border-bottom: 1px solid var(--line);
+  font-size: 13px; font-weight: 700; color: var(--ink-500); text-transform: uppercase; letter-spacing: .04em;
+}
+.ssel__modalClose { background: none; border: none; font-size: 16px; cursor: pointer; color: var(--ink-300); }
+.ssel__modalClose:hover { color: var(--ink-900); }
+
+.ssel__search {
+  width: 100%; box-sizing: border-box;
+  padding: 14px 18px;
+  border: none; border-bottom: 1px solid var(--line);
+  font-family: var(--font-body); font-size: 15px;
+  outline: none;
+  background: var(--teal-50);
+  flex-shrink: 0;
+}
+.ssel__list {
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  flex: 1;
+}
+.ssel__option { padding: 14px 18px; font-size: 15px; color: var(--ink-700); cursor: pointer; border-bottom: 1px solid var(--paper); }
+.ssel__option:hover { background: var(--teal-50); }
+.ssel__option--selected { background: var(--teal-100); font-weight: 600; color: var(--teal-900); }
+.ssel__empty { padding: 24px; text-align: center; color: var(--ink-300); font-size: 13.5px; }

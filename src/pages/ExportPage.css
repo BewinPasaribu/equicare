@@ -1,0 +1,20 @@
+.exportcard { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.exportcard__section { display: flex; flex-direction: column; }
+.exportcard__chiprow { display: flex; gap: 8px; flex-wrap: wrap; }
+.exportcard__chip {
+  padding: 10px 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--line);
+  background: var(--paper-raised); font-size: 13.5px; font-weight: 600; color: var(--ink-500); cursor: pointer;
+}
+.exportcard__chip--active { background: var(--teal-600); border-color: var(--teal-600); color: white; }
+.exportcard__grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 380px) { .exportcard__grid2 { grid-template-columns: 1fr; } }
+
+.exportcard__formatRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 480px) { .exportcard__formatRow { grid-template-columns: 1fr; } }
+.exportcard__formatHint { font-size: 12px; color: var(--ink-300); margin: 8px 0 0; }
+
+.exportcard__note { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 600; text-align: center; }
+.exportcard__note--warn { background: var(--warn-bg); color: var(--warn); }
+.exportcard__note--danger { background: var(--danger-bg); color: var(--danger); }
+.exportcard__note--success { background: var(--success-bg); color: var(--success); }
+.exportcard__link { color: var(--teal-700); font-weight: 700; text-decoration: underline; }

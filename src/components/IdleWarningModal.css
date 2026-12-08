@@ -1,0 +1,15 @@
+.idlewarn__overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(11,32,39,0.6);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.idlewarn__modal {
+  background: var(--paper-raised); border-radius: var(--radius-lg);
+  max-width: 380px; width: 100%; padding: 28px;
+  text-align: center; box-shadow: var(--shadow-lift);
+}
+.idlewarn__icon { font-size: 36px; margin-bottom: 10px; }
+.idlewarn__modal h3 { font-family: var(--font-display); font-size: 19px; color: var(--ink-900); margin: 0 0 10px; }
+.idlewarn__modal p { font-size: 13.5px; color: var(--ink-500); line-height: 1.5; margin: 0 0 20px; }
+.idlewarn__actions { display: flex; gap: 10px; justify-content: center; }

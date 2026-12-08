@@ -1,0 +1,289 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Reads my own /users/{uid} doc — this only works because user doc
+    // IDs are set to the Firebase Auth UID itself (see authService.js).
+    // Guarded with exists() first so a missing profile doc never throws
+    // and poisons an entire `||` chain elsewhere in these rules.
+    function hasProfile() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function myRole() {
+      return hasProfile() ? myProfile().role : null;
+    }
+    function myName() {
+      return hasProfile() ? myProfile().name : null;
+    }
+    function isRole(r) {
+      return myRole() == r;
+    }
+
+    // A single flag doc that flips to true the moment the very first
+    // Admin account is created. Before that flag exists, creating a
+    // brand-new /users doc with role "admin" is allowed even while
+    // logged out — this is what lets a fresh/wiped project bootstrap
+    // itself without ever needing to manually loosen these rules.
+    function adminBootstrapped() {
+      return exists(/databases/$(database)/documents/system/config) &&
+             get(/databases/$(database)/documents/system/config).data.adminBootstrapped == true;
+    }
+
+    // Which top-level keys this write actually changes. Keys written with
+    // an unchanged value do NOT appear here, so a client re-sending a
+    // field it didn't modify (the Edit modals do this with dilakukanNama)
+    // won't trip the field allow-lists below.
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // ---- Field groups -------------------------------------------------
+    // Derived from an audit of every write path in dataService.js.
+    // Changing any of those functions means revisiting these lists.
+
+    // Written by: addRow + EditPemakaianModal/EditPembersihanModal.
+    // Deliberately EXCLUDES every verification/approval field, so an
+    // operator can correct their own entry but can never sign it off.
+    function dataEntryFields() {
+      return [
+        'noBatch', 'batchCategory', 'monthCode', 'keterangan',
+        'kelengkapanPartSebelum', 'visualSebelum', 'bau', 'tidakAdaSisaProdukSebelum',
+        'mulaiTgl', 'mulaiJam', 'selesaiTgl', 'selesaiJam',
+        'kelengkapanPartSetelah', 'visualSetelah',
+        'tanggal', 'jamMulai', 'jamSelesai', 'visual', 'tidakAdaSisaProduk',
+        'dilakukanParaf', 'leaderName', 'leaderDepartment', 'updatedAt'
+      ];
+    }
+
+    // Written by: cancelRow.
+    function cancelFields() {
+      return ['dibatalkan', 'dibatalkanAlasan', 'dibatalkanOlehNama',
+              'dibatalkanOlehUid', 'dibatalkanPada', 'updatedAt'];
+    }
+
+    // Written by: approveRowsByLeader, step 1 (the actual signature).
+    function leaderSignFields() {
+      return ['leaderApprovalDate', 'leaderApprovedName', 'leaderSignature', 'updatedAt'];
+    }
+
+    // Written by: approveRowsByLeader, step 2 (archiving a batch once BOTH
+    // its sides are signed). This step also clears any stale approval
+    // stamp, which is why the approval keys appear here — they may only
+    // ever be set to null by this path (enforced below).
+    function archiveFields() {
+      return ['archived', 'archivedAt', 'approvalDate', 'approvalSignature',
+              'approvedBy', 'updatedAt'];
+    }
+
+    // Written by: approveRowsBatch.
+    function deptHeadApproveFields() {
+      return ['approvalDate', 'approvalSignature', 'approvedBy', 'updatedAt'];
+    }
+
+    // Written by: rejectBatch — unwinds BOTH the Leader sign-off and the
+    // Dept. Head approval, sending the batch back to the very start.
+    function deptHeadRejectFields() {
+      return ['archived', 'archivedAt', 'approvalDate', 'approvalSignature', 'approvedBy',
+              'leaderApprovalDate', 'leaderApprovedName', 'leaderSignature', 'updatedAt'];
+    }
+
+    // True when this write leaves the Dept. Head approval stamp empty.
+    // Used to let Leader/reject paths CLEAR an approval without ever
+    // being able to FORGE one.
+    function approvalStampIsCleared() {
+      return request.resource.data.get('approvalDate', null) == null &&
+             request.resource.data.get('approvalSignature', null) == null &&
+             request.resource.data.get('approvedBy', null) == null;
+    }
+
+    // Shared update policy for both pemakaian and pembersihan rows.
+    // Every branch is pinned to a specific field allow-list, so "who may
+    // write" and "what they may write" are both enforced server-side —
+    // the UI's role gating is convenience only and can be bypassed by
+    // calling the SDK directly from a browser console.
+    function canUpdateRow() {
+      return isSignedIn() && (
+
+        // Admin: unrestricted. Admin sits outside the production workflow
+        // (accounts + master data only) and is a trusted operator of the
+        // system, so this stays broad by design.
+        isRole("admin")
+
+        // --- Leader, step 1: sign rows assigned to them -----------------
+        || (isRole("leader")
+            && resource.data.get('leaderName', '') == myName()
+            && changed().hasOnly(leaderSignFields())
+            && request.resource.data.leaderApprovedName == myName())
+
+        // --- Leader, step 2: archive a fully-signed batch ---------------
+        // Touches rows that may be assigned to a DIFFERENT Leader (the
+        // Pembersihan half can be signed by another shift), so this branch
+        // is deliberately not name-scoped. It is instead constrained to:
+        // archiving only, only rows already Leader-signed, and it can only
+        // clear an approval stamp, never write one.
+        || (isRole("leader")
+            && changed().hasOnly(archiveFields())
+            && request.resource.data.archived == true
+            && resource.data.get('leaderApprovalDate', null) != null
+            && approvalStampIsCleared())
+
+        // --- Dept. Head: approve ---------------------------------------
+        // Only batches that already completed Leader verification.
+        || (isRole("depthead")
+            && changed().hasOnly(deptHeadApproveFields())
+            && resource.data.get('archived', false) == true
+            && request.resource.data.approvedBy == myName())
+
+        // --- Dept. Head: reject (send back to the start) ----------------
+        || (isRole("depthead")
+            && changed().hasOnly(deptHeadRejectFields())
+            && request.resource.data.archived == false
+            && approvalStampIsCleared())
+
+        // --- Cancel (soft-delete), available to any signed-in role ------
+        // Server-side enforcement of the mandatory reason, and the
+        // canceller cannot pin the action on somebody else.
+        || (changed().hasOnly(cancelFields())
+            && request.resource.data.dibatalkan == true
+            && request.resource.data.dibatalkanOlehUid == request.auth.uid
+            && request.resource.data.dibatalkanAlasan is string
+            && request.resource.data.dibatalkanAlasan.size() > 0)
+
+        // --- Operator: correct their OWN entry --------------------------
+        // Only before a Leader has signed it, and strictly limited to data
+        // entry fields — never verification or approval fields.
+        || (resource.data.dilakukanUid == request.auth.uid
+            && resource.data.get('archived', false) != true
+            && resource.data.get('leaderApprovalDate', null) == null
+            && changed().hasOnly(dataEntryFields()))
+
+        // --- Leader / Dept. Head: correct a data-entry mistake ----------
+        // The Edit button on Detail Sesi is available to every signed-in
+        // role, so supervisory roles keep the ability to fix a typo on
+        // someone else's row (as they always could). They are still held
+        // to the data-entry allow-list, so this cannot become a route to
+        // self-signing or forging an approval.
+        // NOTE: this preserves pre-existing behaviour. Whether a Leader
+        // should be able to amend an operator's recorded readings at all
+        // is a segregation-of-duties question for QA to settle — every
+        // such edit is captured in the audit trail either way.
+        || ((isRole("leader") || isRole("depthead"))
+            && changed().hasOnly(dataEntryFields()))
+      );
+    }
+
+    // A newly submitted row must be attributable to the submitter and must
+    // not arrive pre-signed or pre-approved.
+    function canCreateRow() {
+      return isSignedIn()
+        && request.resource.data.dilakukanUid == request.auth.uid
+        && request.resource.data.get('leaderApprovalDate', null) == null
+        && request.resource.data.get('leaderSignature', null) == null
+        && request.resource.data.get('approvalDate', null) == null
+        && request.resource.data.get('approvalSignature', null) == null
+        && request.resource.data.get('approvedBy', null) == null
+        && request.resource.data.get('archived', false) == false;
+    }
+
+    match /system/config {
+      allow read: if true;
+      allow write: if isRole("admin") || !adminBootstrapped();
+    }
+
+    // ---------------- users ----------------
+    match /users/{userId} {
+      // Logging in works by looking someone up by Nama + Role + Departemen
+      // BEFORE they're authenticated (to find their synthetic email), so
+      // this collection has to stay readable without being logged in.
+      // Nothing sensitive lives here — passwords are hashed inside
+      // Firebase Authentication itself, never stored in Firestore.
+      allow read: if true;
+
+      allow create: if isRole("admin") || (!adminBootstrapped() && request.resource.data.role == "admin");
+      allow update: if isRole("admin");
+      allow delete: if isRole("admin");
+    }
+
+    // ---------------- sessions + pemakaian/pembersihan ----------------
+    // Collection-group reads (used by Verifikasi Leader, which searches
+    // "pemakaian"/"pembersihan" across every session regardless of which
+    // department it belongs to) need an explicit recursive-wildcard rule
+    // — the nested rule below only covers direct path access, not
+    // collectionGroup() queries.
+    match /{path=**}/pemakaian/{rowId} {
+      allow read: if isSignedIn();
+    }
+    match /{path=**}/pembersihan/{rowId} {
+      allow read: if isSignedIn();
+    }
+
+    match /sessions/{sessionId} {
+      allow read: if isSignedIn();
+
+      allow create: if isSignedIn()
+        && request.resource.data.department in ['pharma', 'kosmetik', 'ipc']
+        && request.resource.data.machineName is string
+        && request.resource.data.status == 'active';
+
+      // Once created, a session's identity (machine, product, month) is
+      // frozen — otherwise rows could be silently re-pointed at a
+      // different machine or product after the fact. Only lifecycle
+      // status and the denormalized batch list may still change.
+      allow update: if isSignedIn()
+        && changed().hasOnly(['status', 'closedAt', 'batches']);
+
+      allow delete: if false; // sessions are only ever closed/reopened, never deleted
+
+      match /pemakaian/{rowId} {
+        allow read: if isSignedIn();
+        allow create: if canCreateRow();
+        allow update: if canUpdateRow();
+        allow delete: if false; // soft-delete only ("dibatalkan") — never hard-deleted
+      }
+
+      match /pembersihan/{rowId} {
+        allow read: if isSignedIn();
+        allow create: if canCreateRow();
+        allow update: if canUpdateRow();
+        allow delete: if false;
+      }
+    }
+
+    // ---------------- machines ----------------
+    match /machines/{machineId} {
+      allow read: if isSignedIn();
+      allow create, update: if isRole("admin");
+      allow delete: if false; // soft-delete only (active: false), never hard-deleted
+    }
+
+    // ---------------- products ----------------
+    match /products/{productId} {
+      allow read: if isSignedIn();
+      allow create, update: if isRole("admin");
+      allow delete: if false; // soft-delete only (active: false), never hard-deleted
+    }
+
+    // ---------------- auditLog: append-only, never editable/deletable ----------------
+    match /auditLog/{logId} {
+      allow read: if isRole("admin") || isRole("depthead");
+
+      // Entries must be attributable to whoever is actually signed in —
+      // otherwise any user could inject audit records that appear to have
+      // been performed by a Dept. Head or Admin, which would quietly
+      // destroy the trustworthiness of the whole trail.
+      allow create: if isSignedIn()
+        && request.resource.data.performedByUid == request.auth.uid
+        && request.resource.data.action in ['create', 'update', 'cancel', 'sign', 'approve']
+        && request.resource.data.timestamp == request.time;
+
+      allow update, delete: if false;
+    }
+  }
+}

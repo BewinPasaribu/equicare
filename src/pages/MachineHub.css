@@ -1,0 +1,16 @@
+.hubgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 40px; }
+@media (max-width: 700px) { .hubgrid { grid-template-columns: 1fr; } }
+
+.hubaction { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border-top: 4px solid transparent; }
+.hubaction--teal { border-top-color: var(--teal-600); }
+.hubaction--amber { border-top-color: var(--amber-500); }
+.hubaction__icon { font-size: 28px; }
+.hubaction__title { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--ink-900); }
+.hubaction__desc { font-size: 13.5px; color: var(--ink-500); margin-bottom: 10px; }
+
+.hubsub { font-family: var(--font-display); font-size: 18px; color: var(--ink-900); margin: 0 0 14px; }
+
+.sesslist { display: flex; flex-direction: column; gap: 10px; }
+.sessrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 20px; }
+.sessrow__product { font-weight: 700; color: var(--ink-900); font-size: 15px; margin-bottom: 4px; }
+.sessrow__actions { display: flex; gap: 8px; }

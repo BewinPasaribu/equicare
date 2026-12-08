@@ -1,0 +1,19 @@
+.leaderverif__summary { margin-bottom: 16px; }
+.leaderverif__list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.leaderverif__row { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-left: 4px solid var(--amber-500); flex-wrap: wrap; }
+.leaderverif__rowMain { flex: 1; }
+.leaderverif__rowTitle { font-weight: 700; color: var(--ink-900); font-size: 14.5px; }
+.leaderverif__rowMeta { font-size: 12.5px; color: var(--ink-500); margin-top: 2px; }
+
+@media (max-width: 480px) {
+  .leaderverif__row { padding: 12px 14px; gap: 6px; }
+  .leaderverif__rowTitle { font-size: 13px; line-height: 1.3; }
+  .leaderverif__rowMeta { font-size: 11px; line-height: 1.4; }
+}
+
+.leaderverif__signCard { border-top: 4px solid var(--amber-500); display: flex; flex-direction: column; gap: 14px; }
+.leaderverif__signTitle { font-family: var(--font-display); font-size: 18px; color: var(--ink-900); margin: 0; }
+.leaderverif__signDesc { font-size: 13.5px; color: var(--ink-500); margin: 0; }
+.leaderverif__signGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .leaderverif__signGrid { grid-template-columns: 1fr; } }
+.leaderverif__done { background: var(--success-bg); color: var(--success); padding: 10px 14px; border-radius: var(--radius-sm); font-weight: 600; font-size: 13.5px; }

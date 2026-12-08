@@ -1,0 +1,36 @@
+.rowmodal__overlay {
+  position: fixed; inset: 0; background: rgba(11,32,39,0.55);
+  display: flex; align-items: flex-start; justify-content: center;
+  z-index: 200; padding: 40px 16px; overflow-y: auto;
+  backdrop-filter: blur(2px);
+}
+.rowmodal {
+  background: var(--paper-raised);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 720px;
+  box-shadow: var(--shadow-lift);
+  max-height: calc(100vh - 80px);
+  display: flex; flex-direction: column;
+}
+.rowmodal__header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.rowmodal__header h3 { margin: 0; font-family: var(--font-display); color: var(--ink-900); }
+.rowmodal__close { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--ink-300); }
+.rowmodal__close:hover { color: var(--ink-900); }
+.rowmodal__body { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.rowmodal__footer { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 22px; border-top: 1px solid var(--line); }
+
+.rowmodal__sectiontitle { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--teal-600); margin-top: 4px; }
+.rowmodal__grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rowmodal__grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.rowmodal__grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.rowmodal__badgewrap { display: flex; align-items: center; gap: 8px; padding-top: 22px; }
+.rowmodal__leaderInfo {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.rowmodal__leaderName { font-weight: 700; color: var(--ink-900); font-size: 14px; }
+.rowmodal__leaderHint { font-size: 12px; color: var(--ink-300); margin: 0; }
+@media (max-width: 600px) {
+  .rowmodal__grid2, .rowmodal__grid3, .rowmodal__grid4 { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,26 @@
+.riwayatp__filterCard { padding: 16px 18px; margin-bottom: 20px; }
+.riwayatp__chiprow { display: flex; gap: 8px; flex-wrap: wrap; }
+.riwayatp__chip {
+  padding: 9px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--line);
+  background: var(--paper-raised); font-size: 13px; font-weight: 600; color: var(--ink-500); cursor: pointer;
+}
+.riwayatp__chip--active { background: var(--teal-600); border-color: var(--teal-600); color: white; }
+
+.riwayatp__list { display: flex; flex-direction: column; gap: 10px; }
+.riwayatp__row { padding: 0; overflow: hidden; }
+.riwayatp__rowHeader { display: flex; align-items: center; gap: 14px; padding: 14px 18px; cursor: pointer; flex-wrap: wrap; }
+.riwayatp__rowHeader:hover { background: var(--paper); }
+.riwayatp__rowMain { flex: 1; }
+.riwayatp__rowTitle { font-weight: 700; color: var(--ink-900); font-size: 14px; }
+.riwayatp__rowMeta { font-size: 12px; color: var(--ink-500); margin-top: 2px; }
+.riwayatp__expandIcon { color: var(--ink-300); font-size: 11px; }
+
+.riwayatp__detail { padding: 4px 18px 18px; border-top: 1px solid var(--line); }
+.riwayatp__reason { background: var(--danger-bg); color: var(--danger); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; margin-top: 14px; }
+.riwayatp__note { font-size: 13px; color: var(--ink-500); margin-top: 14px; }
+
+.riwayatp__diffTable { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12.5px; }
+.riwayatp__diffTable th { text-align: left; padding: 8px 10px; background: var(--paper); color: var(--ink-500); font-weight: 700; border-bottom: 1px solid var(--line); }
+.riwayatp__diffTable td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.riwayatp__diffFrom { color: var(--danger); text-decoration: line-through; }
+.riwayatp__diffTo { color: var(--success); font-weight: 600; }
