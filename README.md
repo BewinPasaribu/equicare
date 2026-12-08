@@ -38,6 +38,7 @@ Password semua akun demo: `demo123` (daftar akun ada di tombol **Lihat akun** pa
 - **Export Excel & PDF**: mereplikasi formulir asli lengkap dengan kop, keterangan, tanda tangan, dan nomor halaman.
 - **Responsif**: tampilan desktop dan tab bar bawah untuk ponsel/tablet di lantai produksi.
 - **Auto-logout saat idle** dengan peringatan sebelum keluar.
+- **Dua bahasa (Indonesia / English)**: pemilih bahasa di header menerjemahkan seluruh tampilan, termasuk pesan dialog, tanpa mengubah data. File export tetap mengikuti bahasa formulir resmi.
 
 ---
 
@@ -88,6 +89,7 @@ Skrip `verify_rules.py` memeriksa secara statis bahwa setiap jalur penulisan di 
 src/
 ├── config/brand.js      ← nama aplikasi, nama organisasi, kode formulir (ubah di sini)
 ├── data/                ← daftar departemen + data contoh mesin & produk
+├── i18n/                ← pemilih bahasa + kamus Indonesia → Inggris
 ├── services/            ← akses Firestore & Auth (dataService, authService)
 ├── utils/               ← validasi batch, bentrok waktu, export Excel/PDF
 ├── components/          ← komponen UI (form, modal, tanda tangan, pemilih waktu)

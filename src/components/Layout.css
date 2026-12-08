@@ -94,6 +94,7 @@
   padding: 18px; border-top: 1px solid var(--line);
 }
 .layout__menuWrap { position: relative; margin-left: 8px; }
+.layout__header .langsel { margin-left: 12px; flex-shrink: 0; }
 .layout__menuBtn {
   background: var(--paper); border: 1px solid var(--line); color: var(--ink-500);
   width: 34px; height: 34px; border-radius: 999px;
@@ -126,7 +127,8 @@
   /* Top nav moves out of the header entirely on small screens — the
      bottom tab bar takes over navigation duties instead. */
   .layout__nav--desktop { display: none; }
-  .layout__menuWrap { margin-left: auto; }
+  .layout__header .langsel { margin-left: auto; }
+  .layout__menuWrap { margin-left: 8px; }
   .layout__care { font-size: 17px; }
   .layout__tagline { font-size: 11px; }
   .layout__mark { width: 36px; height: 36px; }

@@ -7,6 +7,7 @@ import { getPendingApprovalDepartments } from "../services/dataService";
 import IdleWarningModal from "./IdleWarningModal";
 import { BRAND } from "../config/brand";
 import DemoBanner from "./DemoBanner";
+import LanguageToggle from "../i18n/LanguageToggle";
 import "./Layout.css";
 
 function pageLabelFor(pathname) {
@@ -106,6 +107,7 @@ export default function Layout({ children }) {
             </NavLink>
           </nav>
 
+          <LanguageToggle />
           <div className="layout__menuWrap" ref={menuRef}>
             <button className="layout__menuBtn" onClick={() => setMenuOpen((o) => !o)} aria-label="Menu lainnya">⋮</button>
             {menuOpen && (
@@ -130,7 +132,7 @@ export default function Layout({ children }) {
         {(department || pageLabel || profile) && (
           <div className="layout__context">
             {department && <span className="layout__chip">{departmentLabel(department)}</span>}
-            {machine && <span className="layout__chip layout__chip--machine">{machine}</span>}
+            {machine && <span className="layout__chip layout__chip--machine" data-i18n-skip>{machine}</span>}
             {pageLabel && (
               <>
                 <span className="layout__crumbSep">›</span>

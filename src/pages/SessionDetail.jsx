@@ -143,7 +143,9 @@ export default function SessionDetail() {
         description={session.monthCode ? `Kode Bulan ${session.monthCode} · ${MONTHS[session.monthCode]}` : "Tanpa Kode Bulan (No. Batch tidak mengandung huruf)"}
         actions={
           <Badge tone={session.status === "active" ? "success" : "neutral"}>
-            {session.status === "active" ? "Sesi Aktif" : "Sesi Selesai"}
+            <span data-i18n-en={session.status === "active" ? "Active Session" : "Session Completed"}>
+              {session.status === "active" ? "Sesi Aktif" : "Sesi Selesai"}
+            </span>
           </Badge>
         }
       />
