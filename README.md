@@ -4,6 +4,9 @@ Aplikasi web untuk mengganti formulir kertas **Catatan Pemakaian Alat** dan **Ca
 
 Dirancang mengikuti prinsip integritas data **ALCOA+** dan praktik **CPOB / GMP**: setiap entri tercatat siapa, kapan, dan apa yang diubah; tidak ada data yang dihapus permanen; persetujuan berjenjang dari Operator → Leader/SPV → Dept. Head.
 
+**🔗 Demo langsung: [bewinpasaribu.github.io/equicare](https://bewinpasaribu.github.io/equicare/)**
+Password semua akun demo: `demo123` (daftar akun ada di tombol **Lihat akun** pada banner demo).
+
 > Data mesin & produk di repo ini adalah **data contoh**, bukan data operasional sebenarnya.
 
 ---
@@ -115,6 +118,21 @@ firebase deploy --only hosting,firestore:rules,firestore:indexes
 ```
 
 Saat pertama kali dibuka, aplikasi meminta pembuatan akun **Admin**. Admin lalu membuat akun Operator, Leader/SPV, dan Dept. Head, kemudian mengimpor data awal dari menu **Kelola Mesin** dan **Kelola Produk**.
+
+---
+
+## Mode demo
+
+Versi demo di GitHub Pages berjalan **tanpa server**. Saat dibangun dengan `npm run build:demo`, modul Firebase diganti lapisan penyimpanan lokal (`src/demo/`) yang meniru API Firestore & Auth yang dipakai aplikasi, sehingga seluruh kode halaman dan layanan tetap sama dengan versi produksi. Data contoh dibuat otomatis lewat fungsi layanan aplikasi sendiri dan disimpan di browser pengunjung. Tombol **Reset data** mengembalikannya ke kondisi awal.
+
+Karena tidak ada server, aturan keamanan Firestore tidak berlaku di mode demo. Versi produksi tetap memakai Firebase dan `firestore.rules`.
+
+```bash
+npm run dev:demo      # jalankan demo di lokal
+npm run build:demo    # build untuk GitHub Pages
+```
+
+Deploy ke GitHub Pages berjalan otomatis lewat GitHub Actions (`.github/workflows/deploy-pages.yml`) setiap ada push ke `main`.
 
 ---
 

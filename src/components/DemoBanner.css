@@ -1,0 +1,13 @@
+.demobanner { background: #0E2A5A; color: #E8EEF8; font-size: 13px; }
+.demobanner__bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 28px; }
+.demobanner__tag { background: #12A594; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 6px; }
+.demobanner__text { flex: 1 1 280px; }
+.demobanner__text code { background: rgba(255,255,255,0.14); padding: 1px 6px; border-radius: 4px; font-size: 12.5px; }
+.demobanner__btn { background: #fff; color: #0E2A5A; border: 0; border-radius: 6px; padding: 5px 12px; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+.demobanner__btn--ghost { background: transparent; color: #E8EEF8; border: 1px solid rgba(255,255,255,0.35); }
+.demobanner__accounts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; padding: 0 28px 12px; }
+.demobanner__acc { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 7px 10px; display: flex; flex-direction: column; gap: 2px; }
+.demobanner__acc span { color: #B9C6DC; font-size: 12px; }
+@media (max-width: 640px) {
+  .demobanner__bar, .demobanner__accounts { padding-left: 16px; padding-right: 16px; }
+}

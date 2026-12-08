@@ -31,3 +31,4 @@ desktop.ini
 
 # Contoh konfigurasi boleh masuk repo
 !.env.example
+!.env.demo

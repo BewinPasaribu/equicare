@@ -6,6 +6,7 @@ import { departmentLabel, DEPARTMENTS } from "../data/constants";
 import { getPendingApprovalDepartments } from "../services/dataService";
 import IdleWarningModal from "./IdleWarningModal";
 import { BRAND } from "../config/brand";
+import DemoBanner from "./DemoBanner";
 import "./Layout.css";
 
 function pageLabelFor(pathname) {
@@ -70,10 +71,11 @@ export default function Layout({ children }) {
 
   return (
     <div className="layout">
+      {import.meta.env.VITE_DEMO === "true" && <DemoBanner />}
       <header className="layout__header">
         <div className="layout__headerTop">
           <div className="layout__brandRow" onClick={() => navigate("/")}>
-            <img src="/favicon.svg" alt="" className="layout__mark" />
+            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="layout__mark" />
             <div className="layout__wordmark">
               <div className="layout__wordmarkSide">
                 <span className="layout__care">{BRAND.appName}</span>
