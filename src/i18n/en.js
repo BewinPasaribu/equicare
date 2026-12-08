@@ -443,6 +443,8 @@ export const EN_DICT = {
 };
 
 export const EN_PATTERNS = [
+  ["Impor daftar mesin lama ({0} Pharma + {1} Kosmetik + {2} IPC) ke sistem ini? Mesin yang sudah ada tidak akan diduplikasi — aman dijalankan berkali-kali.", "Import the legacy machine list ({0} Pharma + {1} Cosmetics + {2} IPC) into the system? Existing machines are not duplicated — safe to run repeatedly."],
+  ["Impor daftar produk lama ({0} Pharma + {1} Kosmetik + {2} IPC) ke sistem ini? Produk yang sudah ada tidak akan diduplikasi — aman dijalankan berkali-kali.", "Import the legacy product list ({0} Pharma + {1} Cosmetics + {2} IPC) into the system? Existing products are not duplicated — safe to run repeatedly."],
   ["Gagal impor: {0}", "Import failed: {0}"],
   ["Gagal migrasi: {0}", "Migration failed: {0}"],
   // Pesan dinamis (pola spesifik dulu)
